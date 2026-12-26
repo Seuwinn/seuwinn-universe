@@ -486,3 +486,20 @@
 @media (orientation: landscape) and (max-height: 32rem) and (min-width: 48rem) {
   .life-timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.contact-line { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.contact-line .github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  color: var(--muted-cream, #e8e2cf);
+  transition: color .25s ease, transform .25s ease, background .25s ease;
+}
+.contact-line .github-link:hover, .contact-line .github-link:focus-visible {
+  color: #e8c87a;
+  background: #ffffff14;
+  transform: translateY(-2px);
+}
