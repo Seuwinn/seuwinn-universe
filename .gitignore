@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tmp/
+.DS_Store
+*.local
+
+# Original hobby photos are already copied into public/assets/interests/
+# for the deployed site; keep the duplicates out of the repository.
+interests/*.jpg
+interests/*.jpeg
+interests/*.png
+
+# Concept art and unused assets are not needed for deployment.
+references/
+public/asssets/

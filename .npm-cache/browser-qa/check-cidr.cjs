@@ -1,0 +1,56 @@
+const assert = require('node:assert/strict')
+const { chromium } = require('./node_modules/playwright-core')
+;(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    const base = 'http://127.0.0.1:5173'
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto(base + '/research/')
+    await page.getByRole('link', { name: 'Read the CIDR-DDI story' }).click()
+    await page.waitForURL(base + '/research/cidr-ddi/')
+    await page.getByRole('heading', { name: 'Can machines predict how drugs interact?' }).waitFor()
+    assert.equal(await page.locator('.story-text > section').count(), 6)
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: '.npm-cache/browser-qa/cidr-cover.png' })
+    const nav = page.getByRole('navigation', { name: 'Research story chapters' })
+    for (const id of ['question','idea','my-role','findings','next','archive']) {
+      await nav.locator('a[href="#' + id + '"]').click()
+      assert.equal(new URL(page.url()).hash, '#' + id)
+      const top = await page.locator('#' + id).evaluate(el => el.getBoundingClientRect().top)
+      assert.ok(top >= 0 && top < 120, id + ': ' + top)
+    }
+    const details = page.locator('#archive details').first()
+    await details.locator('summary').focus()
+    await page.keyboard.press('Enter')
+    assert.ok(await details.evaluate(el => el.open))
+    assert.ok(await page.getByText('0.567 ± 0.103', { exact: true }).count())
+    await page.goto(base + '/research/cidr-ddi/#idea')
+    await page.locator('#idea').waitFor()
+    await page.screenshot({ path: '.npm-cache/browser-qa/cidr-paper-preview.png' })
+    for (const [width, height] of [[1440,900],[844,390],[768,1024],[390,844],[320,568]]) {
+      await page.setViewportSize({ width, height })
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight))
+    }
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(base + '/research/cidr-ddi/')
+    await page.getByRole('heading', { level: 1 }).waitFor()
+    await page.screenshot({ path: '.npm-cache/browser-qa/cidr-mobile.png' })
+    await page.getByRole('link', { name: 'Start with two molecules' }).click()
+    assert.equal(new URL(page.url()).hash, '#question')
+    const fresh = await browser.newPage({ viewport: { width: 568, height: 320 } })
+    await fresh.goto(base + '/research/cidr-ddi/#archive', { waitUntil: 'networkidle' })
+    assert.ok(await fresh.locator('#archive').evaluate(el => Math.abs(el.getBoundingClientRect().top - 32) < 2))
+    await fresh.goto(base + '/research/')
+    const shortLink = fresh.getByRole('link', { name: 'Read the CIDR-DDI story' })
+    await shortLink.waitFor()
+    await shortLink.click()
+    await fresh.waitForURL(base + '/research/cidr-ddi/')
+    await fresh.close()
+    assert.deepEqual(errors, [])
+    console.log('PASS entry link, direct URL, chapter anchors, keyboard disclosure, visible reported results, five widths, zero runtime errors.')
+  } finally { await browser.close() }
+})().catch(error => { console.error(error); process.exitCode = 1 })
+

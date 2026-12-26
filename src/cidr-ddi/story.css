@@ -1,0 +1,130 @@
+.story {
+  --paper-ink: #29293d;
+  --paper-secondary: #55505c;
+  --story-rule: #c6b69c;
+  --story-accent: #845238;
+  --story-heading: Georgia, 'Times New Roman', serif;
+  color: var(--paper-ink);
+  background: #f5ecd9;
+  line-height: 1.65;
+}
+
+.story a { color: inherit; text-underline-offset: .24em; }
+.story :focus-visible { outline-color: #a36343; }
+
+.story-masthead, .story-cover-layout {
+  width: min(100%, 90rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 6vw, 6.2rem);
+}
+
+.story-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.6rem;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.story-masthead a { text-decoration: none; }
+.story-masthead a:hover { text-decoration: underline; }
+
+.story-kicker {
+  margin: 0 0 .65rem;
+  color: var(--story-accent);
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.story-note { margin: 0; font: 400 1.42rem/1.18 var(--display-font); }
+.story-paper { background: #f5ecd9; }
+.story-plate {
+  margin: 1.7rem 0;
+  padding: clamp(.95rem, 3vw, 2rem);
+  border: 1px solid var(--story-rule);
+  background: #fbf3e3;
+}
+
+.story-plate figcaption { margin-top: .95rem; padding-top: .7rem; border-top: 1px dotted var(--story-rule); color: var(--paper-secondary); font-size: .83rem; line-height: 1.45; }
+
+.target-sets { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+.target-sets h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.target-sets p { display: flex; justify-content: center; gap: .45rem; margin: .65rem 0 0; }
+.target-sets p span { min-width: 2rem; border: 1px solid #c5b3a0; padding: .18rem .3rem; }
+.target-sets .shared-target { color: #314c4b; background: #e1e8d9; border-color: #96a693; font-weight: 750; }
+.target-plate .target-math { margin: 1.1rem auto 0; color: #475d51; text-align: center; }
+
+.archive-record { margin: 1.4rem 0; padding: clamp(1rem, 3vw, 2rem); border-block: 1px solid var(--story-rule); background: #eee1c9; }
+.archive-record p { margin: .65rem 0 0; }
+.archive-record .archive-notes { margin-top: .15rem; color: var(--paper-secondary); font-size: .88rem; }
+.archive-record dl { margin: 1rem 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem .85rem; }
+.archive-record dt { font-weight: 750; }
+.archive-record dd { margin: 0; }
+
+.story details { border-bottom: 1px solid var(--story-rule); padding: .75rem 0; }
+.story details summary { cursor: pointer; min-height: 2.1rem; font-weight: 700; }
+.story details summary:hover { color: var(--story-accent); }
+.story details p { margin: .55rem 0 .25rem; color: var(--paper-secondary); }
+
+@media (max-width: 32rem) {
+  .story-masthead { font-size: .78rem; }
+  .story-note { font-size: 1.2rem; }
+  .archive-record dl { grid-template-columns: 1fr; }
+  .archive-record dd + dt { margin-top: .4rem; }
+}
+
+/* CIDR-DDI cover */
+.story-cover {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(30rem, 56.28vw, 55rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: clip;
+  color: #39263c;
+  background: #ffe1c6;
+}
+
+.story-cover-scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.story-cover .story-masthead { justify-content: flex-start; gap: clamp(1rem, 2.5vw, 2rem); }
+.story-cover-layout { display: flex; align-items: center; padding-block: 1.6rem 3.6rem; }
+.story-cover-copy { width: clamp(16rem, 27vw, 31rem); }
+.story-cover .story-kicker { color: #74432d; font-size: clamp(.7rem, 1vw, .83rem); }
+.story-cover .story-kicker span { margin-inline: .2rem; }
+.story-cover h1 {
+  margin: 0;
+  font: 400 clamp(2.75rem, 4.75vw, 5.25rem)/.94 var(--display-font);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  max-width: 10ch;
+}
+
+.story-cover-copy > p:not(.story-kicker) {
+  max-width: 27ch;
+  margin: 1.2rem 0 .95rem;
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  line-height: 1.46;
+}
+
+.story-start {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: .91rem;
+  text-underline-offset: .35em;
+}
+
+@media (max-width: 50rem) {
+  .story-cover { min-height: auto; grid-template-rows: auto auto auto; }
+  .story-cover .story-masthead { grid-row: 1; justify-content: space-between; }
+  .story-cover-layout { grid-row: 2; padding-block: .85rem 1.7rem; }
+  .story-cover-copy { width: min(100%, 24rem); }
+  .story-cover h1 { font-size: clamp(2.65rem, 8vw, 4.3rem); max-width: 14ch; }
+  .story-cover-scene { z-index: auto; position: relative; grid-row: 3; height: auto; aspect-ratio: 1.33; object-position: right center; max-height: 27rem; }
+}

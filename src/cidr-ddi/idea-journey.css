@@ -1,0 +1,122 @@
+.idea-journey {
+  --idea-shell: min(100% - clamp(2rem, 7vw, 7rem), 86rem);
+  color-scheme: light;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.idea-journey :is(a, button) { -webkit-tap-highlight-color: #a3634330; }
+.idea-journey--workshop { grid-template-rows: auto 1fr; }
+.idea-journey-header, .idea-journey-footer {
+  width: var(--idea-shell);
+  margin-inline: auto;
+}
+.idea-journey-masthead, .idea-journey-footer, .idea-workshop-paths {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  font-size: .87rem;
+  font-weight: 650;
+}
+.idea-journey-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  color: #714e40;
+}
+.idea-journey-masthead > span { font: 400 1.25rem/1.1 var(--display-font); text-align: center; }
+.idea-journey-masthead > a { justify-self: start; }
+.idea-journey-masthead > a:nth-child(3) { justify-self: end; text-align: right; }
+.idea-journey--workshop .idea-journey-masthead { border-bottom: 1px solid var(--story-rule); }
+.idea-journey-masthead a, .idea-journey-footer a, .idea-workshop-paths a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.idea-journey-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(.85rem, 2.4vw, 2rem);
+  border-block: 1px solid var(--story-rule);
+}
+.idea-journey-tabs a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: .88rem;
+  text-decoration: none;
+}
+.idea-journey-tabs a[aria-current='page'], .idea-journey-tabs a:hover {
+  color: #743e2e;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.idea-journey-content { display: grid; align-items: center; min-width: 0; }
+.idea-journey-footer { border-top: 1px solid var(--story-rule); }
+.idea-workshop-paths {
+  grid-area: paths;
+  justify-content: flex-end;
+  gap: clamp(.8rem, 2.5vw, 2rem);
+  padding-top: .65rem;
+  border-top: 1px solid var(--story-rule);
+}
+.idea-workshop-paths > a:first-child { color: var(--paper-secondary); }
+.idea-workshop-paths .idea-main-path {
+  gap: .45em;
+  padding-inline: .8rem;
+  background: #634358;
+  color: #fff5e4;
+  text-decoration: none;
+  border-radius: .25rem;
+}
+.idea-main-path:hover { background: #50334a; }
+.idea-journey .idea-workshop { padding-block: clamp(1rem, 3vh, 2.25rem); border: 0; }
+.idea-journey .idea-layout { width: var(--idea-shell); }
+.idea-journey-architecture { width: var(--idea-shell); margin: .95rem auto; }
+.idea-journey-architecture h1 {
+  margin: 0 0 .25rem;
+  color: #53344f;
+  font: 400 clamp(2.5rem, 5vw, 3.5rem)/1.04 var(--display-font);
+}
+.idea-architecture-intro { margin: 0 0 .25rem; color: var(--paper-secondary); font-size: .92rem; }
+.idea-journey-architecture .idea-architecture { width: 100%; margin: .45rem 0 0; padding-top: .15rem; }
+.idea-journey--architecture .idea-journey-content { align-items: start; }
+
+@media (min-width: 57.01rem) {
+  .idea-journey .idea-layout {
+    width: min(var(--idea-shell), max(53rem, calc((100svh - 11rem) * 2.35)));
+  }
+}
+
+@media (min-width: 57.01rem) and (max-height: 51rem) {
+  .idea-journey .idea-heading h1 { font-size: clamp(2.6rem, 4.2vw, 3.5rem); }
+  .idea-journey .idea-log {
+    padding-block: 1.35rem 1.25rem;
+  }
+}
+
+@media (max-width: 57rem) {
+  .idea-workshop-paths { justify-content: space-between; }
+}
+
+@media (min-width: 54rem) {
+  .idea-journey-architecture .architecture-fold-contents {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+    gap: clamp(1rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .idea-journey-architecture .architecture-figure { width: min(100%, max(20rem, calc((100svh - 30rem) * 1.86))); }
+}
+
+@media (max-width: 36rem) {
+  .idea-journey-tabs { column-gap: .38rem; justify-content: space-between; }
+  .idea-journey-tabs a { font-size: clamp(.71rem, 3.15vw, .8rem); }
+  .idea-journey-masthead > span { font-size: 1rem; }
+  .idea-journey-masthead, .idea-journey-footer, .idea-workshop-paths { font-size: .77rem; }
+  .idea-journey .idea-workshop { padding-block: .55rem; }
+  .idea-journey .idea-layout { row-gap: .55rem; }
+  .idea-journey .idea-log { padding-block: 1.25rem 1.35rem; }
+  .idea-journey .idea-specimen { width: min(100%, 7.1rem); }
+}

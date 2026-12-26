@@ -1,0 +1,11 @@
+const { chromium } = require('./node_modules/playwright-core')
+;(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' })
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  await page.goto('http://127.0.0.1:5173/research/cidr-ddi/idea/?view=architecture')
+  await page.locator('.architecture-artwork img').first().evaluate(el => el.decode())
+  const rows = await page.locator('.idea-journey, .idea-journey-header, .idea-journey-content, .idea-journey-architecture, .idea-architecture, .architecture-fold, .architecture-fold-contents, .architecture-figure, .architecture-reading, .architecture-artwork img').evaluateAll(els => els.map(e=>[e.className, e.getBoundingClientRect().width, e.getBoundingClientRect().height, getComputedStyle(e).gridTemplateColumns]))
+  console.log(JSON.stringify(rows))
+  await page.screenshot({path:'.npm-cache/browser-qa/idea-scenes-arch-dev.png',fullPage:true})
+  await browser.close()
+})().catch(error => {console.error(error);process.exitCode=1})

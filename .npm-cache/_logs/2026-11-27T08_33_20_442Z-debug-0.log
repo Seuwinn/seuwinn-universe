@@ -1,0 +1,32 @@
+0 verbose cli D:\软件安装目录\node.exe D:\软件安装目录\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.20.0
+2 info using node@v26.13.1
+3 silly config load:file:D:\软件安装目录\node_modules\npm\npmrc
+4 silly config load:file:D:\Project\seuwinn_universe\.npmrc
+5 silly config load:file:C:\Users\12540\.npmrc
+6 silly config load:file:C:\Users\12540\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm uninstall @fontsource-variable/caveat
+8 verbose argv "uninstall" "@fontsource-variable/caveat" "--offline" "--no-audit" "--no-fund" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:D:\Project\seuwinn_universe\.npm-cache\_logs\2026-11-27T08_33_20_442Z-
+10 verbose logfile D:\Project\seuwinn_universe\.npm-cache\_logs\2026-11-27T08_33_20_442Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4395630592 maxSize:1098907648 maxEntrySize:549453824
+13 silly idealTree buildDeps
+14 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+15 silly reify mark retired [
+15 silly reify   'D:\\Project\\seuwinn_universe\\node_modules\\@fontsource-variable\\caveat'
+15 silly reify ]
+16 silly reify moves {
+16 silly reify   'D:\\Project\\seuwinn_universe\\node_modules\\@fontsource-variable\\caveat': 'D:\\Project\\seuwinn_universe\\node_modules\\@fontsource-variable\\.caveat-8Qe0jkD0'
+16 silly reify }
+17 silly REMOVE node_modules/@fontsource-variable/caveat
+18 warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+18 warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+18 warn install-scripts
+18 warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+19 verbose cwd D:\Project\seuwinn_universe
+20 verbose os Windows_NT 10.0.26200
+21 verbose node v26.13.1
+22 verbose npm  v11.20.0
+23 verbose exit 0
+24 info ok

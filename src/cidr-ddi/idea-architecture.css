@@ -1,0 +1,83 @@
+.idea-architecture {
+  width: min(100% - clamp(1.4rem, 6vw, 5.6rem), 86rem);
+  margin-inline: auto;
+}
+.idea-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .55rem;
+  margin: .25rem 0 .65rem;
+  padding: 0;
+  list-style: none;
+  color: #64464a;
+  font: 400 1rem/1.25 var(--display-font);
+}
+.idea-flow li, .idea-flow-inputs { display: inline-flex; align-items: center; gap: .35rem; }
+.idea-flow li > span { padding: .15rem .24rem; }
+.idea-flow li > span[aria-current] {
+  color: #562957;
+  background: #eccb956e;
+  border-radius: 33% 16% 22% 15% / 19% 30% 17% 32%;
+  text-decoration: underline;
+  text-decoration-color: #c79869;
+  text-underline-offset: .24em;
+}
+.idea-flow .flow-plus { color: #98603d; }
+.idea-flow-arrow { flex: 0 0 auto; width: clamp(1rem, 2.1vw, 1.9rem); fill: none; stroke: #aa7451; stroke-width: 1.55; stroke-linecap: round; }
+
+.idea-architecture { padding-top: .85rem; border-top: 1px solid var(--story-rule); }
+.architecture-toggle {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
+  border: 0; border-bottom: 1px dashed #9e7358; padding: 0;
+  background: none; color: #633941; font-weight: 650; font-size: .92rem;
+}
+.architecture-toggle:hover { border-bottom-style: solid; }
+.architecture-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.architecture-fold[data-expanded='true'] { grid-template-rows: 1fr; }
+.architecture-fold-contents { min-height: 0; overflow: hidden; }
+.architecture-figure { margin: 1.25rem 0 0; }
+.architecture-selection { color: #5d424c; font-size: .87rem; margin: 0 0 .45rem; }
+.architecture-preview, .architecture-enlarged {
+  display: block; padding: 0; border: 0; background: #fff; cursor: zoom-in;
+}
+.architecture-preview { width: 100%; }
+.architecture-figure-action { display: block; padding: .32rem .65rem; background: #eee0c7; color: #65394e; text-align: right; font-size: .83rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.architecture-preview:focus-visible { outline-offset: -3px; }
+.architecture-artwork { position: relative; display: block; width: 100%; }
+.architecture-artwork img { width: 100%; height: auto; display: block; }
+.architecture-highlight {
+  position: absolute; box-sizing: border-box; pointer-events: none;
+  background: #eda13d45; border: max(1px, .12vw) solid #b36b38a8;
+  border-radius: .45rem; mix-blend-mode: multiply;
+}
+.architecture-figure figcaption { margin-top: .5rem; color: var(--paper-secondary); font-size: .88rem; font-style: italic; }
+.architecture-reading { max-width: 73ch; margin-top: 1rem; }
+.architecture-reading h2 { margin: 0; color: #53344f; font-size: 1.1rem; line-height: 1.3; }
+.architecture-reading p { margin: .45rem 0 0; }
+.idea-formula { color: #51334e; font: italic 1.02rem/1.32 Georgia, serif; }
+
+.architecture-dialog {
+  padding: 0; width: min(calc(100vw - 1.4rem), 92rem); max-width: none; max-height: calc(100dvh - 1.4rem);
+  border: 1px solid #a78371; background: #f5ecd9; color: #392b3c; overflow: hidden; color-scheme: light;
+}
+.architecture-dialog[open] { display: flex; flex-direction: column; }
+.architecture-dialog::backdrop { background: #1e152bd9; }
+body:has(.architecture-dialog[open]) { overflow: hidden; }
+.architecture-dialog-header {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: .4rem 1rem; padding: .58rem .8rem; border-bottom: 1px solid #b6a08c;
+}
+.architecture-dialog-header h4 { margin: 0; font-size: 1rem; }
+.architecture-zoom { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
+.architecture-zoom button {
+  min-height: 44px; padding: .2rem .55rem; border: 1px solid #b69d86;
+  background: #f9edd7; color: #503451; font-size: .85rem; font-weight: 600;
+}
+.architecture-zoom button:disabled { opacity: .55; cursor: default; }
+.architecture-zoom output { min-width: 3rem; text-align: center; font-size: .82rem; }
+.architecture-viewport { min-height: 0; overflow: auto; overscroll-behavior: contain; background: #fff; }
+.architecture-enlarged { max-width: none; }
+.architecture-enlarged:focus-visible, .architecture-viewport:focus-visible { outline-offset: -3px; }
+
+@media (prefers-reduced-motion: reduce) { .architecture-fold { transition: none; } }

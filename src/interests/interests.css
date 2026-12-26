@@ -1,0 +1,412 @@
+/* Interests: six hobby moons orbiting Shiyun's little planet.
+   Selectors are scoped under .chapter--interests so they win over the
+   older interests layout rules in chapters.css. */
+
+.chapter--interests .interests-scene {
+  grid-template-columns: minmax(0, 1.28fr) minmax(21rem, .72fr);
+  grid-template-areas:
+    'intro intro'
+    'orbit detail'
+    'footnote detail';
+  gap: clamp(.55rem, 1.8dvh, 1.1rem) clamp(1.4rem, 3.6vw, 3.4rem);
+  padding-block: clamp(.9rem, 2.6dvh, 2rem) clamp(1.1rem, 3.4dvh, 2.4rem);
+}
+
+.chapter--interests .interests-intro h1 {
+  max-width: none;
+  font-size: clamp(2.7rem, 4.7vw, 4.9rem);
+}
+
+.chapter--interests .interests-intro p {
+  max-width: 68ch;
+  margin-top: .45rem;
+}
+
+.chapter--interests .interests-footnote {
+  grid-area: footnote;
+  max-width: 58ch;
+  margin: 0;
+  color: var(--chapter-muted);
+  font-size: var(--text-meta);
+  line-height: 1.55;
+}
+
+/* --- The orbit stage --- */
+
+.chapter--interests .hobby-orbit {
+  grid-area: orbit;
+  position: relative;
+  align-self: center;
+  width: min(calc(100% - 2.6rem), 57rem);
+  aspect-ratio: 1.48;
+  max-height: 62dvh;
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
+  background-image:
+    radial-gradient(circle at 12% 30%, #ffe096cc 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 34% 8%, #fff1d8b3 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 62% 24%, #ffe09699 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 38%, #fff1d8a6 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 24% 72%, #fff1d899 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 52% 92%, #ffe096b3 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 68%, #fff1d88c 0 1.2px, transparent 2.1px);
+}
+
+.chapter--interests .orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1.5px dashed #e9dcffb8;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.chapter--interests .orbit-ring--outer {
+  width: 94%;
+  height: 88%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+}
+
+.chapter--interests .orbit-ring--inner {
+  width: 66%;
+  height: 62%;
+  border-color: #ffe0968c;
+  transform: translate(-50%, -50%) rotate(13deg);
+}
+
+.chapter--interests .orbit-planet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: clamp(8.6rem, 17vw, 12.6rem);
+  aspect-ratio: 1;
+  border-radius: 49% 51% 48% 52% / 51% 49% 52% 48%;
+  color: #332e57;
+  background:
+    radial-gradient(circle at 32% 30%, #ffffff59 0 9%, transparent 24%),
+    radial-gradient(circle at 68% 62%, #8f7cc44d 0 10%, transparent 22%),
+    radial-gradient(circle at 42% 76%, #8f7cc438 0 7%, transparent 17%),
+    linear-gradient(145deg, #e9dcff, #b3a7d2 58%, #8f7cc4);
+  box-shadow:
+    inset -.9rem -.7rem 1.6rem #4a3f7a59,
+    inset .45rem .4rem .9rem #ffffff66,
+    0 1.1rem 2.4rem #241d4d4d;
+  transform: translate(-50%, -50%);
+}
+
+.chapter--interests .orbit-planet::after {
+  content: '';
+  position: absolute;
+  inset: 38% -17%;
+  border: 2px solid #ffe096b3;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.chapter--interests .orbit-planet-name {
+  font-family: var(--display-font);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1;
+}
+
+.chapter--interests .orbit-planet-star {
+  margin-top: .18rem;
+  color: #8a6d1f;
+  font-size: 1rem;
+}
+
+/* --- Hobby moons --- */
+
+.chapter--interests .hobby-moon {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chapter--interests .hobby-moon-disc {
+  display: grid;
+  place-items: center;
+  width: clamp(4.3rem, 8.6vw, 6.7rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid var(--tint);
+  border-radius: 49% 51% 48% 52% / 51% 49% 52% 48%;
+  color: #332e57;
+  background: var(--tint);
+  box-shadow: 0 .65rem 1.5rem #241d4d59, inset -.45rem -.4rem .8rem #241d4d33;
+  animation: hobby-float 5.2s ease-in-out var(--delay) infinite;
+  transition: scale .22s ease, box-shadow .22s ease;
+}
+
+.chapter--interests .hobby-moon-disc svg {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chapter--interests .hobby-moon-disc svg .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.chapter--interests .hobby-moon:is(:hover, :focus-visible) .hobby-moon-disc,
+.chapter--interests .hobby-moon.is-active .hobby-moon-disc {
+  scale: 1.13;
+  box-shadow: 0 0 0 4px #ffe09659, 0 0 1.7rem .35rem #ffd97a8c, 0 .8rem 1.6rem #241d4d59;
+}
+
+.chapter--interests .hobby-moon-label {
+  position: absolute;
+  top: calc(100% + .38rem);
+  left: 50%;
+  padding: .16rem .62rem;
+  border: 1px solid #fff1d84d;
+  border-radius: 999px;
+  color: var(--cream);
+  background: #2b2653b8;
+  font-size: var(--text-label);
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translateX(var(--label-shift)) rotate(-1.2deg);
+  transition: background .2s ease, color .2s ease;
+}
+
+.chapter--interests .hobby-moon:is(:hover, :focus-visible) .hobby-moon-label,
+.chapter--interests .hobby-moon.is-active .hobby-moon-label {
+  color: #332e57;
+  background: #ffe096;
+}
+
+@keyframes hobby-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+/* --- Detail card --- */
+
+.chapter--interests .hobby-detail {
+  grid-area: detail;
+  align-self: center;
+  width: min(100%, 30rem);
+  justify-self: center;
+  padding: clamp(.85rem, 1.8vw, 1.35rem);
+  border: 1px solid #fff0cb;
+  border-radius: 1.5% 2.8% 1.6% 3% / 2.8% 1.6% 2.4% 1.5%;
+  background: #eddfc5;
+  color: #292847;
+  box-shadow: 0 1.2rem 2.6rem #241d4d4d;
+  transform: rotate(-.45deg);
+  scroll-margin-top: 1rem;
+}
+
+.chapter--interests .hobby-detail h2 {
+  margin-top: .8rem;
+  font-family: var(--display-font);
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.chapter--interests .hobby-detail .entry-detail {
+  color: #7a5c14;
+}
+
+.chapter--interests .hobby-detail .entry-copy {
+  color: #33304b;
+}
+
+.chapter--interests .hobby-gallery {
+  display: grid;
+  align-items: start;
+  gap: .65rem;
+}
+
+.chapter--interests .hobby-gallery--pair {
+  grid-template-columns: var(--gallery-columns, 1fr 1fr);
+}
+
+.chapter--interests .hobby-gallery figure {
+  margin: 0;
+}
+
+/* Original photos, shown whole at their original aspect ratio (never cropped).
+   The browser only scales them down to fit the card. */
+.chapter--interests .hobby-gallery img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(10rem, 26dvh, 15rem);
+  margin-inline: auto;
+  border-radius: .45rem .7rem .5rem .75rem;
+  box-shadow: 0 .45rem 1rem #4a3f2a33;
+}
+
+.chapter--interests .hobby-gallery--pair img {
+  width: 100%;
+  max-height: none;
+}
+
+.chapter--interests .hobby-gallery--single img {
+  max-height: clamp(13rem, 34dvh, 18rem);
+}
+
+.chapter--interests .hobby-gallery--empty {
+  justify-items: center;
+  padding: 1.1rem .8rem .2rem;
+  color: #5b4a86;
+  text-align: center;
+}
+
+.chapter--interests .hobby-gallery--empty svg {
+  width: 5.2rem;
+  height: 5.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chapter--interests .hobby-gallery--empty svg .icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.chapter--interests .hobby-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-top: .95rem;
+  padding-top: .7rem;
+  border-top: 1px dashed #b39b5e8c;
+  color: #7a5c14;
+}
+
+.chapter--interests .hobby-pager button {
+  min-height: 44px;
+  padding: .2rem .1rem;
+  border: 0;
+  background: none;
+  color: #5b4a86;
+  font-size: var(--text-label);
+  font-weight: 650;
+}
+
+.chapter--interests .hobby-pager button:hover {
+  color: #332e57;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+/* --- Short landscape screens --- */
+
+@media (orientation: landscape) and (max-height: 46rem) {
+  .chapter--interests .interests-intro h1 {
+    font-size: clamp(2.3rem, min(4.4vw, 8.6dvh), 4rem);
+  }
+
+  .chapter--interests .hobby-orbit {
+    max-height: 58dvh;
+  }
+
+  .chapter--interests .orbit-planet {
+    width: clamp(7.4rem, 24dvh, 10.5rem);
+  }
+
+  .chapter--interests .hobby-moon-disc {
+    width: clamp(3.7rem, 13dvh, 5.6rem);
+  }
+
+  .chapter--interests .hobby-gallery img {
+    max-height: clamp(8rem, 23dvh, 11.5rem);
+  }
+
+  .chapter--interests .hobby-gallery--single img {
+    max-height: clamp(10rem, 29dvh, 14rem);
+  }
+
+  .chapter--interests .hobby-detail h2 {
+    margin-top: .55rem;
+    font-size: 1.9rem;
+  }
+}
+
+/* --- Portrait / phones: orbit on top, card below --- */
+
+@media (orientation: portrait) and (max-width: 54rem) {
+  .chapter--interests .interests-scene {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'intro' 'orbit' 'detail' 'footnote';
+  }
+
+  .chapter--interests .hobby-orbit {
+    width: min(calc(100% - 1.6rem), 34rem);
+    aspect-ratio: 1.04;
+    max-height: none;
+    margin-block: .6rem 1.7rem;
+  }
+
+  .chapter--interests .orbit-planet {
+    width: clamp(7.6rem, 34vw, 10rem);
+  }
+
+  .chapter--interests .hobby-moon-disc {
+    width: clamp(3.9rem, 17vw, 5.4rem);
+  }
+
+  .chapter--interests .hobby-moon-label {
+    font-size: .82rem;
+  }
+
+  .chapter--interests .hobby-detail {
+    width: min(100%, 34rem);
+  }
+
+  .chapter--interests .interests-footnote {
+    justify-self: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 25rem) and (orientation: portrait) {
+  .chapter--interests .hobby-moon-disc {
+    width: 3.55rem;
+  }
+
+  .chapter--interests .hobby-moon-label {
+    padding-inline: .45rem;
+    font-size: .74rem;
+  }
+
+  .chapter--interests .orbit-planet {
+    width: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter--interests .hobby-moon-disc {
+    animation: none;
+    transition: none;
+  }
+}

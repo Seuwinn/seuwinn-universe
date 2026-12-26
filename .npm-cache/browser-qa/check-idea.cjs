@@ -1,0 +1,68 @@
+const assert = require('node:assert/strict')
+const { chromium } = require('./node_modules/playwright-core')
+;(async () => {
+  const browser = await chromium.launch({ executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe', headless:true })
+  try {
+    const base = 'http://127.0.0.1:5173/research/cidr-ddi/'
+    const page = await browser.newPage({ viewport:{width:1440,height:1000} })
+    const issues = []
+    page.on('pageerror', e => issues.push(e.message))
+    page.on('response', response => { if(response.status() >= 400) issues.push(response.url()) })
+    await page.goto(base + '#idea', { waitUntil:'networkidle' })
+    assert.equal(await page.locator('.story-cover h1').textContent(),'A Tale of Two Molecules')
+    assert.equal(await page.locator('#question .desk-painting').getAttribute('src'),'/assets/cidr-ddi/question-desk.webp')
+    const idea = page.locator('#idea')
+    const buttons = idea.locator('.idea-instrument')
+    await idea.getByRole('heading',{name:'Two ways to look'}).waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    const backdrop = await idea.locator('.idea-backdrop').evaluate(img => [img.naturalWidth, img.naturalHeight])
+    assert.deepEqual(backdrop,[1672,941])
+    assert.equal(await buttons.count(),4)
+    assert.equal(await buttons.first().getAttribute('aria-pressed'),'true')
+    await idea.screenshot({path:'.npm-cache/browser-qa/idea-desktop.png'})
+    const sceneAtStart = await idea.locator('.idea-scene').boundingBox()
+    for(const [i,heading] of ['Read the shape','Read the context','Line up the views','Bring the views together'].entries()) {
+      const button = buttons.nth(i)
+      await button.click()
+      assert.equal(await buttons.locator('xpath=self::*[@aria-pressed="true"]').count(),1)
+      assert.equal(await button.getAttribute('aria-pressed'),'true')
+      await idea.getByRole('heading', {name:heading}).waitFor()
+      const bounds = await idea.locator('.idea-scene').boundingBox()
+      assert.ok(Math.abs(bounds.y - sceneAtStart.y) < 1, 'Scene moved after selection')
+      const pair = await button.locator('.idea-sprite').evaluateAll(elements=>elements.map(el=>getComputedStyle(el).backgroundPosition))
+      assert.notEqual(pair[0],pair[1], 'Active and neutral should be independent artwork')
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.idea-instrument[aria-pressed="true"] .idea-sprite--active')).opacity === '1')
+    }
+    assert.match(await idea.locator('.idea-formula').innerText(), /wS \+ wT \+ wX = 1/)
+    await page.evaluate(() => document.activeElement.blur())
+    await page.mouse.move(5,5)
+    await idea.screenshot({path:'.npm-cache/browser-qa/idea-workspace.png'})
+    await buttons.nth(2).focus()
+    await page.keyboard.press('Space')
+    assert.equal(await buttons.nth(2).getAttribute('aria-pressed'),'true')
+    await idea.getByRole('heading',{name:'Line up the views'}).waitFor()
+    await idea.locator('summary').click()
+    assert.equal(await idea.locator('details').evaluate(el=>el.open),true)
+    await idea.locator('summary').click()
+    for(const [width,height] of [[1440,900],[1024,768],[844,390],[390,844],[320,568]]) {
+      await page.setViewportSize({width,height})
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+      for(const button of await buttons.all()) {
+        const box = await button.boundingBox()
+        assert.ok(box.width>=44 && box.height>=44, JSON.stringify(box))
+      }
+    }
+    const phone = await browser.newPage({ viewport:{width:390,height:844}, hasTouch:true, reducedMotion:'reduce' })
+    await phone.goto(base+'#question',{waitUntil:'networkidle'})
+    await phone.getByRole('link',{name:'Continue to The Idea'}).tap()
+    assert.equal(new URL(phone.url()).hash,'#idea')
+    const mobile = phone.locator('#idea')
+    await mobile.getByRole('button',{name:'Index cards, System 2'}).tap()
+    assert.equal(await mobile.getByRole('button',{name:'Index cards, System 2'}).getAttribute('aria-pressed'),'true')
+    await mobile.getByRole('heading',{name:'Read the context'}).waitFor()
+    await mobile.screenshot({path:'.npm-cache/browser-qa/idea-mobile.png'})
+    assert.deepEqual(issues,[])
+    console.log('PASS 4 active sprite states, formula, disclosure, keyboard, mobile touch, five sizes and existing scene links')
+  } finally { await browser.close() }
+})().catch(error=>{console.error(error);process.exitCode=1})
+

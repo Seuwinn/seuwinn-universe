@@ -1,0 +1,131 @@
+/* Ambient interactions + navigation guidance — added 2026-12-25 */
+.stardust-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* Guidance: handwritten hint above the planet navigation on the home page */
+.planet-map {
+  position: relative;
+}
+.planet-map::before {
+  content: 'pick a planet to explore — ✦ start here';
+  position: absolute;
+  left: 2px;
+  top: -34px;
+  font-family: 'Caveat Brush', cursive;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 224, 150, 0.92);
+  transform: rotate(-2deg);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: hint-breathe 3.2s ease-in-out infinite;
+}
+@keyframes hint-breathe {
+  0%, 100% { opacity: 0.55; transform: rotate(-2deg) translateY(0); }
+  50% { opacity: 1; transform: rotate(-2deg) translateY(-3px); }
+}
+
+/* Planets gently float so they read as clickable; staggered delays */
+.planet {
+  position: relative;
+  transition: transform 0.25s ease;
+  animation: planet-float 4.5s ease-in-out infinite;
+}
+.planet:nth-child(2) { animation-delay: 0.7s; }
+.planet:nth-child(3) { animation-delay: 1.4s; }
+.planet:nth-child(4) { animation-delay: 2.1s; }
+.planet:nth-child(5) { animation-delay: 2.8s; }
+@keyframes planet-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.planet:hover {
+  transform: translateY(-6px) scale(1.08);
+}
+.planet .planet-marker {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.planet:hover .planet-marker {
+  transform: scale(1.35);
+  box-shadow: 0 0 18px 4px rgba(255, 217, 122, 0.55);
+}
+
+/* Recommended route: gold star on Research & Projects */
+.planet--research .planet-marker::before,
+.planet--projects .planet-marker::before {
+  content: '✦';
+  position: absolute;
+  top: -0.85em;
+  right: -0.95em;
+  font-size: 0.8em;
+  color: #ffd97a;
+  text-shadow: 0 0 8px rgba(255, 217, 122, 0.8);
+  animation: hint-breathe 2.6s ease-in-out infinite;
+}
+
+/* Hover preview: one handwritten line telling visitors what is inside */
+.planet::after {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg) translateY(-4px);
+  font-family: 'Caveat Brush', cursive;
+  font-size: 19px;
+  letter-spacing: 0.03em;
+  color: #ffe096;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.planet:hover::after,
+.planet:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) rotate(-1.5deg) translateY(0);
+}
+.planet--about::after { content: "hey, that's me"; }
+.planet--research::after { content: 'how models read molecules'; }
+.planet--projects::after { content: "things I've built"; }
+.planet--interests::after { content: 'little moons around me'; }
+
+.explorer {
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
+
+/* Deep-page links on the Research chapter */
+.research-deep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.4em;
+  margin-top: 0.8em;
+}
+.research-deep-links a {
+  color: #ffd97a;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255, 217, 122, 0.55);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.research-deep-links a:hover {
+  color: #fff1d8;
+  border-color: #fff1d8;
+}
+
+/* Contact line on the About chapter */
+.contact-line {
+  margin-top: 1.2em;
+}
+.contact-line a {
+  color: #ffd97a;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(255, 217, 122, 0.55);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.contact-line a:hover {
+  color: #fff1d8;
+  border-color: #fff1d8;
+}

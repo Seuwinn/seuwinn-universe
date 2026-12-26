@@ -1,0 +1,234 @@
+:root {
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color: #fff1d8;
+  background: #101443;
+  color-scheme: dark;
+  font-synthesis: none;
+  --cream: #fff1d8;
+  --muted-cream: #e7dfd2;
+  --accent: #e8cca0;
+  --paper: url('/assets/night-paper.webp');
+  --display-font: 'Caveat Brush', system-ui, sans-serif;
+  --text-label: .9375rem;
+  --text-meta: .875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 1.45vw, 1.25rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.universe {
+  display: grid;
+  justify-items: center;
+  height: 100dvh;
+  overflow: clip;
+  background: #afb3ce var(--paper) center / cover;
+  background-blend-mode: multiply;
+}
+
+.home {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 53%) 1fr;
+  width: min(100%, 106rem);
+  height: 100%;
+  container-type: size;
+}
+
+.home-copy {
+  position: relative;
+  z-index: 1;
+  padding-inline-start: clamp(1.25rem, 5.9cqw, 6.25rem);
+  padding-block-end: min(5cqh, 2.75rem);
+}
+
+.title {
+  margin: 0;
+  width: max-content;
+  font: 400 clamp(2.1rem, min(6.8cqw, 12cqh), 7rem) / .99 var(--display-font);
+  letter-spacing: -.018em;
+}
+
+.title span { display: block; }
+
+.introduction {
+  max-width: 42ch;
+  margin-top: clamp(.55rem, 3.4cqh, 2rem);
+  color: var(--muted-cream);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.introduction p { margin: 0; }
+.introduction p + p { margin-top: .32em; }
+.introduction p:not(.greeting) { text-wrap: balance; }
+
+.introduction .greeting {
+  margin-bottom: .5em;
+  color: var(--cream);
+  font-size: 1.12em;
+  font-weight: 650;
+}
+
+.planet-map {
+  display: flex;
+  align-items: center;
+  gap: clamp(.125rem, 1cqw, .8rem);
+  width: max-content;
+  margin-top: clamp(.8rem, 5.4cqh, 3.1rem);
+}
+
+.planet {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .4em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .25em .4em;
+  border: 0;
+  border-radius: .24em;
+  color: var(--muted-cream);
+  background: none;
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.planet-marker {
+  position: relative;
+  display: block;
+  width: 1em;
+  aspect-ratio: 1;
+  border-radius: 49% 51% 47% 53% / 50% 48% 52% 50%;
+  box-shadow: inset 1px 1px 0 #fff5d344, inset -.16em -.12em 0 #10144356;
+  background: var(--planet-tint) var(--paper) center / 4rem;
+  background-blend-mode: soft-light;
+  animation: drift 7s ease-in-out var(--delay) infinite;
+  transition: scale .2s ease;
+}
+
+.planet--about { --planet-tint: #c6948e; --delay: -1s; }
+.planet--research { --planet-tint: #919ccf; --delay: -4.2s; }
+.planet--projects { --planet-tint: #ccaf79; --delay: -1.8s; }
+.planet--interests { --planet-tint: #ad91c7; --delay: -3.1s; }
+
+
+.planet--projects .planet-marker::after {
+  content: '';
+  position: absolute;
+  inset: 30% -23%;
+  border: 1px solid #ddc39b;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.planet:is(:hover, :focus-visible) { color: var(--cream); }
+.planet:is(:hover, :focus-visible) .planet-marker { scale: 1.18; }
+.planet:active .planet-marker { scale: 1; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.sky-drawings,
+.hero-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky-drawings { display: block; width: 100%; height: 100%; }
+
+.hero-art {
+  --moon-size: min(59cqw, 104cqh);
+  --explorer-size: min(24cqw, 36cqh);
+  --moon-right: -5cqw;
+  overflow: clip;
+}
+
+.moon,
+.explorer {
+  position: absolute;
+}
+
+.moon {
+  top: 62%;
+  right: var(--moon-right);
+  width: var(--moon-size);
+  aspect-ratio: 1;
+  background: url('/assets/quiet-moon.webp') center / contain no-repeat;
+  filter: saturate(.76) brightness(.92);
+}
+
+.explorer {
+  top: 16%;
+  right: calc(var(--moon-right) + (var(--moon-size) - var(--explorer-size)) / 2 + 1.8cqw);
+  width: var(--explorer-size);
+  filter: saturate(.85);
+}
+
+.artwork {
+  display: block;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .introduction { font-size: .9375rem; line-height: 1.42; }
+  .planet { font-size: .8125rem; }
+}
+
+@media (orientation: portrait) {
+  .home {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .home-copy {
+    justify-self: center;
+    padding: clamp(1.45rem, 7cqh, 5.5rem) .65rem 0;
+    text-align: center;
+  }
+
+  .title { margin-inline: auto; font-size: clamp(2.35rem, min(11.7cqw, 8cqh), 6rem); }
+
+  .introduction {
+    max-width: min(42ch, calc(100cqw - 2.25rem));
+    margin-inline: auto;
+    margin-top: clamp(.9rem, 2.7cqh, 1.7rem);
+    font-size: var(--text-body);
+  }
+
+  .planet-map { margin: clamp(.9rem, 3.25cqh, 2.5rem) auto 0; }
+  .planet { font-size: clamp(.8125rem, 3.7cqw, .9375rem); }
+  .sky-drawings { display: none; }
+
+  .hero-art {
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    container-type: size;
+    --moon-size: min(115cqw, 155cqh);
+    --explorer-size: min(38cqw, 53cqh);
+    --moon-right: calc(50% - var(--moon-size) / 2);
+  }
+
+  .moon { top: 63%; }
+  .explorer { top: 7%; right: calc(50% - var(--explorer-size) / 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-marker { animation: none; }
+  .planet, .planet-marker { transition: none; }
+}
