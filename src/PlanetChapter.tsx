@@ -87,7 +87,7 @@ function ResearchChapter({ planet }: ChapterProps) {
   return (
     <main className="chapter-scene research-scene" tabIndex={0}>
       <ChapterIntro planet={planet} />
-      <ResearchTrail current="overview" />
+      {study.title === 'CIDR-DDI' && <ResearchTrail current="overview" />}
       <article className="research-study" aria-labelledby="study-heading" id="study">
         <div className="study-switch" role="group" aria-label="Choose a study">
           {planet.entries.map((entry, index) => (
