@@ -1,17 +1,17 @@
 .taxmate-project {
-  --taxmate-ink: #302b35;
-  --taxmate-green: #3d5546;
-  --taxmate-rose: #764f5d;
-  --taxmate-rule: #c9bbaa;
-  --taxmate-paper: #f8f1e6;
+  --taxmate-ink: #f3ecd9;
+  --taxmate-green: #e8c87a;
+  --taxmate-rose: #d9a7b8;
+  --taxmate-rule: #ffffff2e;
+  --taxmate-paper: #10164e;
   --taxmate-serif: Georgia, 'Times New Roman', serif;
   position: relative;
   isolation: isolate;
   min-height: 100svh;
   padding-bottom: clamp(2rem, 6vw, 5rem);
-  background: var(--taxmate-paper);
+  background: radial-gradient(120% 90% at 85% -10%, #2a2f7a 0%, transparent 55%), linear-gradient(180deg, #141a5c 0%, var(--taxmate-paper) 45%, #0c103f 100%);
   color: var(--taxmate-ink);
-  color-scheme: light;
+  color-scheme: dark;
   line-height: 1.65;
 }
 
@@ -20,10 +20,9 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--paper) center top / 68rem auto;
-  filter: grayscale(1) invert(1);
-  opacity: .11;
-  mix-blend-mode: multiply;
+  background: var(--paper) center top / cover no-repeat;
+  opacity: .3;
+  mix-blend-mode: screen;
   pointer-events: none;
 }
 
@@ -75,7 +74,13 @@
   font-weight: 700;
   color: var(--taxmate-green);
 }
-.taxmate-hero-art { display: block; width: 100%; height: auto; }
+.taxmate-hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, black 58%, transparent 99%);
+  mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, black 58%, transparent 99%);
+}
 
 .taxmate-origins, .taxmate-build {
   display: grid;
@@ -94,10 +99,9 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #eddbd7;
-  clip-path: polygon(.2% 2%, 46% 0, 69% 1%, 100% 0, 99.6% 99%, 61% 100%, 28% 99%, 0 100%);
+  background: none;
 }
-.taxmate-origins h2 { color: #654755; }
+.taxmate-origins h2 { color: var(--taxmate-rose); }
 .taxmate-origins p {
   max-width: 53ch;
   margin: 0;
@@ -142,23 +146,23 @@
   width: .46rem;
   height: .46rem;
   flex: none;
-  border: 1px solid #617764;
+  border: 1px solid #e8c87a99;
   border-radius: 52% 44% 50% 47%;
 }
 .taxmate-feature-picker label :checked + span {
-  color: #314739;
-  background: #e0e7d9;
+  color: #fff3d6;
+  background: #ffffff1a;
 }
-.taxmate-feature-picker label :checked + span::before { background: #506d57; }
+.taxmate-feature-picker label :checked + span::before { background: #e8c87a; box-shadow: 0 0 .5rem #e8c87a88; }
 .taxmate-feature-picker label:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .taxmate-feature-picker label :focus-visible + span { outline: 2px solid var(--taxmate-rose); outline-offset: -3px; }
 .taxmate-feature-shot {
   margin: 0;
   min-width: 0;
 }
-.taxmate-feature-shot picture { display: block; background: #faf5ec; border: 1px solid #cfc1b0; }
+.taxmate-feature-shot picture { display: block; background: #0c103f; border: 1px solid #ffffff33; border-radius: .6rem; overflow: hidden; box-shadow: 0 1.2rem 3rem #00000066, 0 0 0 .35rem #ffffff0d; }
 .taxmate-feature-shot img { display: block; width: 100%; height: auto; }
-.taxmate-feature-caption { margin: .85rem 0 0; color: #58444a; font-size: .91rem; line-height: 1.5; }
+.taxmate-feature-caption { margin: .85rem 0 0; color: #c9cbe8; font-size: .91rem; line-height: 1.5; }
 
 .taxmate-demo {
   display: flex;
@@ -166,9 +170,7 @@
   justify-content: space-between;
   gap: 1rem 1.65rem;
   padding: clamp(1.05rem, 3.5vw, 2.6rem) clamp(.8rem, 3vw, 2.5rem);
-  background: #dce6d8;
-  border-top: 1px solid #99ae97;
-  border-bottom: 1px dashed #8d9d89;
+  background: none;
 }
 .taxmate-demo p { margin: .38rem 0 0; }
 .taxmate-project .taxmate-demo-link {
@@ -178,14 +180,15 @@
   gap: .65rem;
   min-height: 47px;
   padding: .45rem .85rem;
-  color: #fff7ec;
-  background: #3d5546;
+  color: #141a4d;
+  background: #e8c87a;
+  border-radius: 999px;
   text-decoration: none;
   font-size: .9rem;
   font-weight: 700;
   white-space: nowrap;
 }
-.taxmate-project .taxmate-demo-link:hover { background: #2c4435; }
+.taxmate-project .taxmate-demo-link:hover { background: #f2d894; }
 .taxmate-build { padding: clamp(1.8rem, 5vw, 4rem) clamp(0rem, 2.25vw, 2rem) 0; }
 .taxmate-build p { max-width: 58ch; margin: 0; }
 .taxmate-build summary {
@@ -196,7 +199,7 @@
   font-weight: 700;
   cursor: pointer;
 }
-.taxmate-build details p { color: #56494a; font-size: .9rem; }
+.taxmate-build details p { color: #c9cbe8; font-size: .9rem; }
 
 @media (max-width: 47rem) {
   .taxmate-hero, .taxmate-origins, .taxmate-gallery, .taxmate-build { grid-template-columns: minmax(0, 1fr); }
