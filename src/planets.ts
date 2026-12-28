@@ -111,7 +111,7 @@ export const planets: readonly Planet[] = [
     id: 'interests',
     label: 'Interests',
     heading: 'Six little worlds I enjoy',
-    intro: "Outside of my studies, I make room for six things I enjoy: photography, calligraphy, travel, reading, piano, and music. Pick a moon to explore.",
+    intro: "Outside of my studies, I make room for six things I enjoy: photography, calligraphy, travel, reading, piano, and music. Pick a planet to explore.",
     entries: [
       {
         title: 'Photography',

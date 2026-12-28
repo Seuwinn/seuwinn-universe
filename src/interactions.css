@@ -184,3 +184,6 @@ html[lang='zh-CN'] .planet-map::before,
 html[lang='zh-CN'] .planet::after {
   font-family: 'ZCOOL KuaiLe', 'PingFang SC', sans-serif;
 }
+
+/* Avoid orphan characters on the last line */
+p, li, dd, figcaption { text-wrap: pretty; }

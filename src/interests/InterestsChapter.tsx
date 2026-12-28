@@ -276,11 +276,11 @@ export function InterestsChapter({ planet }: { planet: Planet }) {
         </div>
         <nav className="hobby-pager" aria-label="More hobbies">
           <button type="button" onClick={() => select((active + planet.entries.length - 1) % planet.entries.length)}>
-            ← Previous moon
+            ← Previous planet
           </button>
           <span aria-hidden="true">✦</span>
           <button type="button" onClick={() => select((active + 1) % planet.entries.length)}>
-            Next moon →
+            Next planet →
           </button>
         </nav>
       </article>
