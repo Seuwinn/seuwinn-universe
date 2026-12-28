@@ -129,3 +129,58 @@
   color: #fff1d8;
   border-color: #fff1d8;
 }
+
+/* Language toggle (EN / 中文) — added 2026-12-26 */
+.lang-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 70;
+  min-width: 3rem;
+  min-height: 2.4rem;
+  padding: .35rem .8rem;
+  border: 1px solid #ffffff3d;
+  border-radius: 999px;
+  background: #10164e99;
+  color: #ffe096;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background .25s ease, transform .25s ease, color .25s ease;
+}
+.lang-toggle:hover, .lang-toggle:focus-visible {
+  background: #e8c87a;
+  color: #141a4d;
+  transform: translateY(-1px);
+}
+
+/* Chinese versions of the handwritten guidance lines */
+html[lang='zh-CN'] .planet-map::before { content: '选一颗小行星探索 — ✦ 从这里开始'; font-family: inherit; font-size: 16px; }
+html[lang='zh-CN'] .planet::after { font-family: inherit; font-size: 15px; }
+html[lang='zh-CN'] .planet--about::after { content: '嘿，那就是我'; }
+html[lang='zh-CN'] .planet--research::after { content: '模型如何读懂分子'; }
+html[lang='zh-CN'] .planet--projects::after { content: '我做过的东西'; }
+html[lang='zh-CN'] .planet--interests::after { content: '环绕我的小月亮'; }
+
+/* Chinese typography: handwritten display font + softer body stack */
+html[lang='zh-CN'] body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  letter-spacing: .02em;
+}
+html[lang='zh-CN'] h1,
+html[lang='zh-CN'] h2,
+html[lang='zh-CN'] .greeting,
+html[lang='zh-CN'] .planet span,
+html[lang='zh-CN'] .chapter-nav a,
+html[lang='zh-CN'] .universe-link,
+html[lang='zh-CN'] .hobby-moon-label,
+html[lang='zh-CN'] .taxmate-masthead span,
+html[lang='zh-CN'] .lang-toggle {
+  font-family: 'ZCOOL KuaiLe', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  letter-spacing: .06em;
+}
+html[lang='zh-CN'] .planet-map::before,
+html[lang='zh-CN'] .planet::after {
+  font-family: 'ZCOOL KuaiLe', 'PingFang SC', sans-serif;
+}

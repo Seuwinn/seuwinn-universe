@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/caveat-brush/latin-400.css'
+import '@fontsource/zcool-kuaile/chinese-simplified-400.css'
 import { App } from './App'
 import { Interactions } from './interactions'
 import { planets } from './planets'

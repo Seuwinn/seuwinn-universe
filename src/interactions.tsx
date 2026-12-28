@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './interactions.css'
+import { LanguageToggle } from './i18n'
 
 /**
  * Ambient interactions layer (added 2026-12-25).
@@ -77,5 +78,10 @@ export function Interactions() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="stardust-canvas" aria-hidden="true" />
+  return (
+    <>
+      <canvas ref={canvasRef} className="stardust-canvas" aria-hidden="true" />
+      <LanguageToggle />
+    </>
+  )
 }
