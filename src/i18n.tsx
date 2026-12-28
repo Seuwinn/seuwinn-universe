@@ -182,6 +182,7 @@ const zh: Record<string, string> = {
   "Try the live demo": "体验在线演示",
   "Explore TaxMate with a sample trip and sample receipts. No account needed.": "你可以用模拟行程和示例票据体验 TaxMate，无需注册或登录。",
   "Open the demo ↗": "打开演示版 ↗",
+  "Open the demo": "打开演示版",
   "Behind the build": "开发过程",
   "I started by thinking through what my friends and I would need at the airport, then used AI tools to help design, build, test, and deploy the app.": "我先梳理了自己和朋友在机场办理退税时可能用到的功能，再借助 AI 工具完成这个产品的构思、开发、测试和部署。",
   "The full version of TaxMate is built with React, TypeScript, and Supabase. The Vercel demo is a separate static version: receipt recognition uses preset results, and changes are stored in your browser.": "TaxMate 正式版使用 React、TypeScript 和 Supabase 构建。Vercel 演示版是独立的静态版本，票据识别采用预设结果，操作数据保存在当前浏览器中。",
