@@ -34,7 +34,7 @@ export function QuestionFiles() {
     <section id="question" className="question-desk" aria-labelledby="question-title">
       <div className="desk-intro">
         <h2 id="question-title">The Question</h2>
-        <p>Try the magnifying glass and the notebook.</p>
+        <p>Try the magnifying glass and notebook to see what other clues we can find.</p>
       </div>
 
       <div className="desk-scene" data-lens={inspecting} data-notebook={notebookOpen}>

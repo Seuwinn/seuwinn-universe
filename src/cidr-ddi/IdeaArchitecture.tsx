@@ -107,12 +107,12 @@ export function IdeaArchitecture({ selected, initiallyExpanded = false }: { sele
               <ArchitectureArtwork selected={selected} />
               <span className="architecture-figure-action" aria-hidden="true">Enlarge original</span>
             </button>
-            <figcaption>Figure 1. Overview of the CIDR-DDI framework.</figcaption>
+            <figcaption>Figure 1. Overview of the CIDR-DDI architecture.</figcaption>
           </figure>
           <div className="architecture-reading">
-            <h2>From drug representations to a prediction</h2>
+            <h2>From drug representations to interaction predictions</h2>
             <p>System 1 learns a molecular graph in which atoms are nodes and bonds are edges. After alignment and adaptive fusion, a different graph is built from training-set interaction edges. Its nodes represent drugs.</p>
-            <p>A multi-head graph attention network (GAT) encodes the drug nodes. An MLP takes the two drug representations and predicts their interaction. During training, backpropagation updates the model parameters.</p>
+            <p>A multi-head graph attention network (GAT) encodes the drug nodes. An MLP then takes the representations of two drugs and predicts their interaction. During training, backpropagation updates the model parameters.</p>
             <details>
               <summary>Model flow and fusion formula</summary>
               <IdeaFlow selected={selected} />

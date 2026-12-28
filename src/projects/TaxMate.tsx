@@ -8,25 +8,25 @@ const features = [
   {
     id: 'capture',
     label: 'Receipt capture',
-    caption: 'Snap a receipt and review its details. The demo shows a preset result.',
+    caption: 'Add a receipt and review the extracted details. The demo uses preset recognition results.',
     alt: 'TaxMate’s recognition screen with a sample receipt and its extracted fields.',
   },
   {
     id: 'trip',
     label: 'Shared trip organization',
-    caption: 'Keep receipts together and see which friend paid for what.',
+    caption: 'Keep everyone’s receipts together and see who paid for each purchase.',
     alt: 'TaxMate’s trip overview with simulated travelers, a refund summary, and recent receipts.',
   },
   {
     id: 'status',
-    label: 'Refund status tracking',
-    caption: 'See what’s pending, submitted, or already refunded.',
+    label: 'Refund tracking',
+    caption: 'Check which receipts are pending, submitted, or already refunded.',
     alt: 'TaxMate’s receipt list with a refund status filter and status labels for individual purchases.',
   },
   {
     id: 'airport',
     label: 'Airport checklist',
-    caption: 'Check off what you need to bring and do before flying home.',
+    caption: 'Keep track of what to bring and what to do before heading home.',
     alt: 'TaxMate’s airport checklist with document reminders and refund items to review.',
   },
 ] as const
@@ -75,8 +75,8 @@ export function TaxMate() {
         <section className="taxmate-hero" aria-labelledby="taxmate-title">
           <div className="taxmate-hero-copy">
             <h1 id="taxmate-title">TaxMate</h1>
-            <p className="taxmate-tagline">Less paperwork, more wandering.</p>
-            <p>A little travel notebook for keeping tax-refund receipts together.</p>
+            <p className="taxmate-tagline">Less time sorting receipts, more time exploring.</p>
+            <p>A simple way to keep all your travel tax-refund receipts in one place.</p>
             <a className="taxmate-hero-link" href="#meet-taxmate">See how it works <span aria-hidden="true">↓</span></a>
           </div>
           <img className="taxmate-hero-art" src={assets + 'travel-illustration.webp'}
@@ -85,28 +85,28 @@ export function TaxMate() {
 
         <section className="taxmate-origins" aria-labelledby="taxmate-origins-title">
           <h2 id="taxmate-origins-title">Why I built it</h2>
-          <p>I was planning a trip to Korea with two friends when I realized how messy keeping track of tax refund receipts could get. So I decided to build something about it.</p>
+          <p>While planning a trip to Korea with two friends, I realized how easily tax-refund receipts could get scattered and hard to track. So I built a tool to keep them organized and make each refund easier to follow.</p>
         </section>
 
         <ProductGallery />
 
         <section className="taxmate-demo" aria-labelledby="taxmate-demo-title">
           <div>
-            <h2 id="taxmate-demo-title">Explore the live demo</h2>
-            <p>Try TaxMate with a pretend trip and sample receipts. No login needed.</p>
+            <h2 id="taxmate-demo-title">Try the live demo</h2>
+            <p>Explore TaxMate with a sample trip and sample receipts. No account needed.</p>
           </div>
           <a className="taxmate-demo-link" href={demoUrl}>
-            Open the public demo <span aria-hidden="true">↗</span>
+            Open the demo <span aria-hidden="true">↗</span>
           </a>
         </section>
 
         <section className="taxmate-build" aria-labelledby="taxmate-build-title">
           <h2 id="taxmate-build-title">Behind the build</h2>
           <div>
-            <p>I worked backward from what my friends and I would need at the airport. I used AI to help me sketch, build, test, and deploy the tool.</p>
+            <p>I started by thinking through what my friends and I would need at the airport, then used AI tools to help design, build, test, and deploy the app.</p>
             <details>
-              <summary>Build notes</summary>
-              <p>I built TaxMate with React, TypeScript, and Supabase. The Vercel demo is a separate static build with preset recognition and changes stored in your browser.</p>
+              <summary>Technical notes</summary>
+              <p>The full version of TaxMate is built with React, TypeScript, and Supabase. The Vercel demo is a separate static version: receipt recognition uses preset results, and changes are stored in your browser.</p>
             </details>
           </div>
         </section>

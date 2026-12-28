@@ -37,7 +37,7 @@ export function ResearchStory() {
           <div className="story-cover-copy">
             <p className="story-kicker">CIDR-DDI <span> / </span> Co-first Author</p>
             <h1>A Tale of Two Molecules</h1>
-            <p>Can a model learn what molecular structure alone misses?</p>
+            <p>What can a model learn beyond molecular structure alone?</p>
             <a className="story-start" href="#question">Start with two molecules <span aria-hidden="true">↓</span></a>
           </div>
         </div>

@@ -55,7 +55,7 @@ const visuals: Record<string, HobbyVisual> = {
     ],
   },
   travelling: {
-    label: 'Travelling',
+    label: 'Travel',
     tint: '#e0a37e',
     x: 93,
     y: 56,
@@ -285,7 +285,7 @@ export function InterestsChapter({ planet }: { planet: Planet }) {
         </nav>
       </article>
 
-      <p className="interests-footnote">P.S. The math is still in orbit too.</p>
+      <p className="interests-footnote">And of course, math is still part of this universe.</p>
     </main>
   )
 }

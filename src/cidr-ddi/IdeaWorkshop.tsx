@@ -10,28 +10,28 @@ const instruments = [
     name: 'Microscope',
     clue: 'Molecular shape',
     title: 'Read the shape',
-    note: 'I start with a drug’s shape. The model reads its atoms and bonds like a map, looking for patterns in how the molecule is put together.',
+    note: 'We start with a drug’s molecular structure. The model represents atoms as nodes and chemical bonds as edges, then learns patterns in how the molecule is put together.',
   },
   {
     id: 'context',
     name: 'Index cards',
     clue: 'Drug context',
     title: 'Read the context',
-    note: 'I also look up what the drug acts on and what researchers have written about it. Those clues can tell us something the shape alone misses.',
+    note: 'We also look at the drug’s targets and its biomedical descriptions. These sources provide information that the molecular structure alone cannot capture.',
   },
   {
     id: 'alignment',
     name: 'Light Table',
     clue: 'Matching clues',
     title: 'Align the clues',
-    note: 'A drug’s shape, targets, and description each tell part of the story. We help the model read these clues separately, then connect the ones that belong to the same drug.',
+    note: 'A drug’s structure, targets, and description each provide a different kind of information. We first let the model learn from each source separately, then bring together the representations that belong to the same drug.',
   },
   {
     id: 'workspace',
     name: 'Mixer',
     clue: 'Combining clues',
     title: 'Bring it all together',
-    note: 'The model learns how much to listen to each clue and blends them into one portrait of a drug. That portrait helps it predict how two drugs might interact.',
+    note: 'During training, the model learns how much weight to give each source of information and combines them into a representation of the drug. It then uses the representations of two drugs to predict how they may interact.',
   },
 ] as const
 
@@ -51,7 +51,7 @@ export function IdeaWorkshop({ selected, onSelect, technicalUrl }: {
           <header className="idea-heading">
             <p className="story-note">The Idea</p>
             <h1 id="idea-title">Two ways to look</h1>
-            <p>Try the instruments to see how we followed the clues.</p>
+            <p>Try the interactive tools to see how we used different clues to build the model.</p>
           </header>
 
           <div className="idea-log" id="idea-log">

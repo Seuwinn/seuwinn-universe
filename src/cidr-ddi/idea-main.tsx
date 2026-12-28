@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/caveat-brush/latin-400.css'
+import '@fontsource/zcool-kuaile/chinese-simplified-400.css'
 import '../styles.css'
+import '../interactions.css'
+import { LanguageToggle } from '../i18n'
 import './story.css'
 import { IdeaWorkshop, type InstrumentId } from './IdeaWorkshop'
 import { IdeaArchitecture } from './IdeaArchitecture'
@@ -57,8 +60,8 @@ function IdeaJourney() {
         {scene === 'workshop' ? <IdeaWorkshop selected={selected} onSelect={setSelected} technicalUrl={sceneUrl('pretraining')} />
           : scene === 'architecture' ? (
             <section className="idea-journey-architecture" aria-labelledby="architecture-page-title">
-              <h1 id="architecture-page-title">Inside CIDR-DDI</h1>
-              <p className="idea-architecture-intro">Explore the technical details behind CIDR-DDI.</p>
+              <h1 id="architecture-page-title">Inside the CIDR-DDI model</h1>
+              <p className="idea-architecture-intro">A closer look at the technical design of CIDR-DDI.</p>
               <div className="training-choices" role="group" aria-label="Highlight model component">
                 {architectureSteps.map(([id, label]) => (
                   <button key={id} type="button" aria-pressed={selected === id} onClick={() => setSelected(id)}>{label}</button>
@@ -79,4 +82,9 @@ function IdeaJourney() {
 }
 
 document.title = `${currentScene.label} · The Idea · CIDR-DDI`
-createRoot(document.getElementById('root')!).render(<IdeaJourney />)
+createRoot(document.getElementById('root')!).render(
+  <>
+    <IdeaJourney />
+    <LanguageToggle />
+  </>,
+)

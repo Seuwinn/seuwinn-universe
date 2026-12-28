@@ -88,7 +88,7 @@
   transform: translateX(-50%) rotate(-1.5deg) translateY(0);
 }
 .planet--about::after { content: "hey, that's me"; }
-.planet--research::after { content: 'how models read molecules'; }
+.planet--research::after { content: 'Predicting drug–drug interactions'; }
 .planet--projects::after { content: "things I've built"; }
 .planet--interests::after { content: 'little moons around me'; }
 
@@ -156,12 +156,12 @@
 }
 
 /* Chinese versions of the handwritten guidance lines */
-html[lang='zh-CN'] .planet-map::before { content: '选一颗小行星探索 — ✦ 从这里开始'; font-family: inherit; font-size: 16px; }
+html[lang='zh-CN'] .planet-map::before { content: '选一颗星球，来我的小宇宙逛逛吧 ✦'; font-family: inherit; font-size: 16px; }
 html[lang='zh-CN'] .planet::after { font-family: inherit; font-size: 15px; }
-html[lang='zh-CN'] .planet--about::after { content: '嘿，那就是我'; }
-html[lang='zh-CN'] .planet--research::after { content: '模型如何读懂分子'; }
-html[lang='zh-CN'] .planet--projects::after { content: '我做过的东西'; }
-html[lang='zh-CN'] .planet--interests::after { content: '环绕我的小月亮'; }
+html[lang='zh-CN'] .planet--about::after { content: '关于我'; }
+html[lang='zh-CN'] .planet--research::after { content: '药物相互作用预测'; }
+html[lang='zh-CN'] .planet--projects::after { content: '我做过的项目'; }
+html[lang='zh-CN'] .planet--interests::after { content: '兴趣与日常'; }
 
 /* Chinese typography: handwritten display font + softer body stack */
 html[lang='zh-CN'] body {

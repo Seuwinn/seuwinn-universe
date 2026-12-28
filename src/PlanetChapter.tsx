@@ -9,9 +9,9 @@ type ChapterProps = { planet: Planet }
 function ResearchStoryLink() {
   return (
     <nav className="research-deep-links" aria-label="Explore CIDR-DDI in depth">
-      <a className="research-story-link" href={`${planetHref('research')}cidr-ddi/`}>Read the CIDR-DDI story <span aria-hidden="true">↗</span></a>
-      <a href={`${planetHref('research')}cidr-ddi/idea/`}>How the idea grew <span aria-hidden="true">↗</span></a>
-      <a href={`${planetHref('research')}cidr-ddi/notes/`}>Research notes <span aria-hidden="true">↗</span></a>
+      <a className="research-story-link" href={`${planetHref('research')}cidr-ddi/`}>Read the research story <span aria-hidden="true">↗</span></a>
+      <a href={`${planetHref('research')}cidr-ddi/idea/`}>How the idea took shape <span aria-hidden="true">↗</span></a>
+      <a href={`${planetHref('research')}cidr-ddi/notes/`}>Technical notes <span aria-hidden="true">↗</span></a>
     </nav>
   )
 }

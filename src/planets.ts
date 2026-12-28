@@ -23,13 +23,13 @@ export function planetHref(id: Planet['id']) {
 export const profile = {
   heading: "Hey, I'm Shiyun!",
   paragraphs: [
-    'A math student with a curious mind and a soft spot for little adventures.',
-    'I like figuring out why things work, turning equations into code, and occasionally breaking everything in the process.',
-    "Beyond math, you'll probably find me reading a book, wandering around with my camera, practicing Chinese calligraphy, or dreaming about my next trip.",
-    'This little universe is where I collect the things I make, the questions I explore, and the moments I want to remember.',
+    'A math student who enjoys figuring things out and is always curious to try something new.',
+    'I enjoy understanding how things work and turning mathematical ideas into code. There is something especially satisfying about seeing an idea take shape and actually work.',
+    "Outside of my studies, I enjoy reading, taking photos, practicing calligraphy, and planning my next trip.",
+    'This is where I share the projects I have worked on, the questions I have been curious about, and the moments I want to remember.',
   ],
-  journeyHeading: 'My journey so far',
-  signOff: 'Still learning. Still exploring. Still curious.',
+  journeyHeading: 'My academic path',
+  signOff: 'Still learning, still exploring, still curious.',
 } as const
 
 export const planets: readonly Planet[] = [
@@ -42,13 +42,13 @@ export const planets: readonly Planet[] = [
       {
         title: '2023–2027 · China Agricultural University',
         paragraphs: [
-          'Studying Mathematics and Applied Mathematics, getting lost in equations, and discovering the joy of connecting mathematics with the real world.',
+          'Studying Mathematics and Applied Mathematics, while finding ways to connect what I learn with real-world questions.',
         ],
       },
       {
         title: '2027 onwards · Beihang University',
         paragraphs: [
-          "My next adventure awaits at the School of Artificial Intelligence, where I'll continue my journey in mathematics and explore the possibilities at the intersection of math and AI.",
+          "In 2027, I'll join Beihang University's School of Artificial Intelligence to continue studying mathematics and explore its connections with AI.",
         ],
       },
     ],
@@ -56,19 +56,19 @@ export const planets: readonly Planet[] = [
   {
     id: 'research',
     label: 'Research',
-    heading: 'How models read molecules',
-    intro: 'How much can a model learn about the way two drugs behave together? Here are two ways I’ve tried to answer that question.',
+    heading: 'Predicting Drug–Drug Interactions',
+    intro: 'Can we predict when two drugs may interact—even when their molecular structures tell only part of the story?',
     entries: [
       {
         title: 'CIDR-DDI',
         detail: 'Co-first author · Sep 2025 to present · Submitted to ICASSP 2027, under review',
         figures: [
-          { value: '79.2%', label: 'Benchmark 1 · standard AUROC' },
-          { value: '95.5%', label: 'Benchmark 2 · standard AUROC' },
+          { value: '79.2%', label: 'DCBD2.0 · Standard AUROC' },
+          { value: '95.5%', label: 'TWOSIDES · Standard AUROC' },
         ],
         paragraphs: [
-          'We built a two-branch model that uses molecular graphs, BioBERT text embeddings, and drug targets to predict drug–drug interactions. I helped connect the branches and designed a drug-target feature using Jaccard similarity.',
-          'I reimplemented seven baselines, ran standard and cold-start evaluations, and led the interpretability experiments. In cold-start tests, the model outperformed the baselines we compared.',
+          'We developed CIDR-DDI, a framework for predicting drug–drug interactions by bringing together three complementary sources of information: molecular structure, biological targets, and biomedical text. Rather than relying on one view of a drug, the model learns to connect these different kinds of evidence.',
+          'As a co-first author, I contributed throughout the project—from shaping the research question and developing the model to running experiments and interpreting the results. My work included designing a Jaccard-based target representation, developing the alignment and fusion pipeline, reproducing seven baseline models, evaluating standard and cold-start settings, and leading the interpretability experiments.',
         ],
       },
       {
@@ -79,7 +79,7 @@ export const planets: readonly Planet[] = [
           { value: '11', label: 'Evaluation metrics' },
         ],
         paragraphs: [
-          'This project looked at drug synergy. I set up runs on ALMANAC and DrugCombDB, trained baselines in 10-epoch steps up to 100 epochs, and tracked both training time and performance.',
+          'This project focused on drug synergy. I ran experiments on ALMANAC and DrugCombDB, training baseline models in 10-epoch increments up to 100 epochs and tracking both runtime and performance.',
           'I compiled 11 classification and regression metrics across COMBO_SCORE, Loewe, and Bliss to help compare the models.',
         ],
       },
@@ -88,8 +88,8 @@ export const planets: readonly Planet[] = [
   {
     id: 'projects',
     label: 'Projects',
-    heading: 'Things I’ve built',
-    intro: 'Small experiments in making computers do something I can actually use.',
+    heading: 'A project I built',
+    intro: 'A practical side project that turns an everyday hassle into a tool I can use.',
     entries: [
       {
         title: 'From scribbles to spreadsheets',
@@ -110,15 +110,15 @@ export const planets: readonly Planet[] = [
   {
     id: 'interests',
     label: 'Interests',
-    heading: 'Little moons around me',
-    intro: "When I'm not chasing equations, six small worlds keep me company. Pick a moon and land on it for a while — each one holds a different version of me.",
+    heading: 'Six little worlds I enjoy',
+    intro: "Outside of my studies, I make room for six things I enjoy: photography, calligraphy, travel, reading, piano, and music. Pick a moon to explore.",
     entries: [
       {
         title: 'Photography',
         slug: 'photography',
-        detail: 'Memories behind the lens',
+        detail: 'Moments worth remembering',
         paragraphs: [
-          "I enjoy taking photos of beautiful views and little moments that catch my eye. For me, photography is not just about capturing what's in front of me, but also keeping a memory of that moment. Whenever I look back at my photos, familiar scenes bring back the feelings and memories of those days. It's always a lovely feeling to revisit them.",
+          "I like photographing beautiful views as well as small details that catch my eye. A photo keeps more than the scene itself; it can bring back the mood and memories of that time. When I look through old photos, I often find myself remembering the days around them, too.",
         ],
       },
       {
@@ -126,39 +126,39 @@ export const planets: readonly Planet[] = [
         slug: 'calligraphy',
         detail: 'Finding focus, one stroke at a time',
         paragraphs: [
-          "When I practise calligraphy, my mind becomes quiet. I can put aside all the little distractions and focus entirely on the brush, the characters, and each tiny movement at its tip. For a while, there's nothing else to think about — just me and the piece of paper in front of me.",
+          "Practicing calligraphy helps me slow down. I put aside the day’s distractions and focus on the brush, the characters, and the movement of each stroke. For a while, my attention is right there on the page.",
         ],
       },
       {
-        title: 'Travelling',
+        title: 'Travel',
         slug: 'travelling',
-        detail: 'A glimpse into different ways of life',
+        detail: 'Getting to know a place through everyday life',
         paragraphs: [
-          'What I enjoy most about travelling is experiencing the local culture and seeing how people live in different places. I love wandering through unfamiliar streets, discovering local traditions, and trying the food that belongs to each place. To me, getting to know a place is just as much about its everyday life as its famous sights.',
+          'What I enjoy most about travelling is getting a feel for everyday life in a new place. I like wandering through unfamiliar streets, trying local food, and noticing the customs and routines that make each place different. Famous sights are part of the trip, but the ordinary corners often stay with me just as much.',
         ],
       },
       {
         title: 'Reading',
         slug: 'reading',
-        detail: 'A little escape in everyday life',
+        detail: 'A quiet moment to myself',
         paragraphs: [
-          "I enjoy reading whenever I have some free time. Sometimes, I'll head out to a café, find a comfortable seat, and spend a leisurely afternoon with a book. Other times, I'll simply curl up in bed and read after a long day of studying. No matter where I am, it's one of my favourite ways to slow down and unwind.",
+          "I read whenever I can find a little time. Sometimes I take a book to a café and spend an afternoon there; other times, I read a few pages in bed after a long day. It's one of the ways I slow down and take a break.",
         ],
       },
       {
         title: 'Piano',
         slug: 'piano',
-        detail: 'A lifelong companion',
+        detail: 'A familiar part of my life',
         paragraphs: [
-          "I've been learning piano since the first grade of primary school. What started as a skill to learn has gradually become something much more personal to me. After all these years, playing the piano is no longer about learning something new or getting every note right. It's become a familiar way for me to relax, unwind, and spend some time with myself. I guess the piano has been part of my life for so long that it's hard to imagine life without it.",
+          "I started learning piano in first grade. Over the years, it has become more than a skill to practice; it's one of the ways I unwind. I don't always sit down to master a new piece or get every note right. Sometimes I just play for a while and enjoy having that time to myself.",
         ],
       },
       {
         title: 'Music',
         slug: 'music',
-        detail: 'Somewhere beyond the everyday',
+        detail: 'A break from the everyday',
         paragraphs: [
-          "Music gives me a little escape from the world around me. Whether it's rock, jazz, pop, or something entirely different, I enjoy exploring all kinds of music. Different songs bring out different emotions, and sometimes I find myself drawn not only to the melody, but also to the stories and feelings behind the music. There's always something new to discover in a song.",
+          "Music lets me step away from everyday life for a while. I listen to all kinds of music, from rock and jazz to pop. Different songs bring out different moods, and I am often drawn to the stories and feelings behind them as much as to the melodies.",
         ],
       },
     ],

@@ -7,8 +7,8 @@ export type TrainingScene = 'pretraining' | 'refinement' | 'alignment'
 const nodes = [[52,55], [85,29], [120,50], [120,88], [84,108], [49,88], [160,34], [182,78]] as const
 const bonds = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,7]] as const
 const operations = {
-  mask: { label: 'Mask an atom', detail: 'The atom stays in the graph. Its input features are hidden.' },
-  bond: { label: 'Drop a bond', detail: 'One edge is removed from this training view. Its atoms remain.' },
+  mask: { label: 'Mask an atom', detail: 'The atom remains in the graph, but its input features are hidden.' },
+  bond: { label: 'Drop a bond', detail: 'One edge is removed from this training view, while its two atoms remain.' },
   subgraph: { label: 'Remove a subgraph', detail: 'A small group of atoms and their attached edges is removed from this view.' },
 } as const
 type Operation = keyof typeof operations
@@ -41,7 +41,7 @@ function Pretraining() {
       <header className="training-heading">
         <p className="story-note">Light Table · Pretraining</p>
         <h1 id="pretraining-title">Learn each kind of evidence</h1>
-        <p className="training-intro">The two systems start in parallel. Each encoder learns from its own kind of evidence.</p>
+        <p className="training-intro">The two systems run in parallel, with each encoder learning from its own type of input.</p>
       </header>
       <div className="training-choices pretraining-switch" role="group" aria-label="Choose a parallel pretraining system">
         <button type="button" aria-pressed={evidence === 'structure'} aria-controls="pretraining-structure"
@@ -67,7 +67,7 @@ function Pretraining() {
             <p aria-live="polite">{operations[operation].detail}</p>
             <div className="training-loss">
               <p className="training-formula">ℒ<sub>SMILES</sub> = ℒ<sub>con</sub> + ℒ<sub>recon</sub></p>
-              <p>A graph attention network learns consistent features across views and reconstructs atom features.</p>
+              <p>A graph attention network learns features that remain consistent across views and reconstructs the atom features.</p>
             </div>
           </div>
         </section>
@@ -77,11 +77,11 @@ function Pretraining() {
           <dl className="training-context-lanes">
             <div>
               <dt>Drug target sets</dt>
-              <dd>The target encoder learns to make cosine similarity reflect Jaccard overlap between drugs’ target sets.</dd>
+              <dd>The target encoder learns drug representations whose cosine similarity reflects the Jaccard similarity between their target sets.</dd>
             </div>
             <div>
               <dt>Drug descriptions</dt>
-              <dd>BioBERT encodes biomedical descriptions after drug and target names are replaced with placeholders.</dd>
+              <dd>BioBERT encodes the biomedical descriptions after drug and target names have been replaced with placeholders.</dd>
             </div>
           </dl>
           <div className="pretraining-art"><IdeaSprite id="context" /></div>
@@ -98,9 +98,9 @@ function Pairing({ scene }: { scene: 'refinement' | 'alignment' }) {
   const pairs = cross ? [['Structure', 'Targets'], ['Structure', 'Text']] : [['Targets', 'Text']]
   const title = cross ? 'Align across systems' : 'Refine within each system'
   const feedback = matching
-    ? cross ? 'Drug A gives us two positive pairs, one for each cross-system comparison.'
-      : 'Drug A’s targets and text form a positive pair inside System 2.'
-    : 'These representations describe different drugs, so each comparison is a non-matching pair.'
+    ? cross ? 'Drug A forms two positive pairs, one for each cross-system comparison.'
+      : 'Within System 2, Drug A’s target and text representations form a positive pair.'
+    : 'These representations belong to different drugs, so they form non-matching pairs.'
 
   return (
     <section className="training-page" aria-labelledby={scene + '-title'}>
@@ -108,15 +108,15 @@ function Pairing({ scene }: { scene: 'refinement' | 'alignment' }) {
         <p className="story-note">Light Table · {cross ? 'Cross-modal alignment' : 'Intra-system refinement'}</p>
         <h1 id={scene + '-title'}>{title}</h1>
         <p className="training-intro">{cross
-          ? 'Contrastive learning pairs a drug’s structure separately with its target representation and its text representation.'
-          : 'Each system develops its own specialty before the two systems are aligned.'}</p>
+          ? 'Contrastive learning pairs a drug’s structural representation separately with its target representation and its text representation.'
+          : 'Each system first develops its own representations before the two systems are aligned.'}</p>
       </header>
       <div className="pairing-bench">
         <aside className="pairing-lamp-note">
           {!cross && <div className="refinement-note">
             <p className="training-label">System 1 · Molecular structure</p>
             <h2>Keep refining the graph encoder</h2>
-            <p>System 1 continues to optimize the structural encoder from pretraining.</p>
+            <p>System 1 continues refining the structural encoder after pretraining.</p>
           </div>}
           <div className="training-lamp"><IdeaSprite id="alignment" active /></div>
         </aside>
@@ -144,7 +144,7 @@ function Pairing({ scene }: { scene: 'refinement' | 'alignment' }) {
           <p className="pairing-result" role="status">{feedback}</p>
         </section>
       </div>
-      <p className="training-caption">Conceptual illustration of training pairs. Letters stand for example drug identities.</p>
+      <p className="training-caption">Conceptual illustration of training pairs. The letters represent different example drugs.</p>
     </section>
   )
 }
